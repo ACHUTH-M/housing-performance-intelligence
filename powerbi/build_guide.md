@@ -1,0 +1,22 @@
+# Desktop build | manual assembly required
+
+Run the full pipeline. In Power BI Desktop create a blank report, import theme.json and disable auto date/time and automatic relationship detection. Create text parameter Root pointing at the absolute out/full folder with trailing backslash. Paste Load.pq into Advanced Editor of a blank query named Load. Disable load for that function. Create one blank query per line in queries.txt, using the left side as query name and right side as M expression. Close & Apply. Use a single direction from each dimension to facts. No bidirectional joins.
+
+- Regions[region_id] → every query containing region_id. Months[reporting_month] → every other query with reporting_month. Both one to many. Sort Months[month_label] by reporting_month. Dictionary[metric] → Score[kpi_id] and Actions[associated_kpi]. Keep the remaining tables disconnected for fixed-scope evidence.
+- In Model view create measures on Score using dax_measures.dax, one definition at a time. Format percentage values as decimal numbers with a literal % suffix because the source already scales them by 100. Set financial measures to GBP. Hide raw numerators, denominators and target columns from report view.
+- Use 16:9 pages with a 64px navy title band, 24px outer margin, white canvas, 16px gaps and teal series. Use 12pt body text. Add a single-select region slicer with clear selection enabled. Sync across pages. Use a month slicer defaulted to December 2025 on executive and regional pages. Use separate date controls for trend pages. Set title via fx → field value → Page title. Add a visible scope note for full-history evidence and snapshot-only visuals. Use Edit interactions to filter related charts and disable interactions with fixed-scope evidence.
+- Matrix rows Regions[region_id], Dictionary[metric]. Values Actual, Target, Gap, Previous, Prior year, Movement, Streak. Apply conditional formatting to Actual by field value Status colour and display Status as text. Use Month, Region and KPI in a report tooltip page with numerator, denominator, target and impact. Assign tooltip under General. For drill-through add Regions[region_id] to a hidden Region detail page with back button, score matrix, action table and monthly job trends. Enable keep all filters. Right-click region to test.
+- Save As PBIP locally. Refresh after each pipeline run. Recheck schema and totals before publishing. No Desktop execution or native report validation performed.
+
+|Page|Visual bindings and filters|
+|---|---|
+|Executive|Cards Homes, Satisfaction, Timely, Outstanding checks, Overspend, Queue, Late actions, Risk score. Matrix above. Notes table region_id, kpi_id, commentary. Sort exceptions by impact within one KPI. Show override beside risk.|
+|Regional|Matrix and Risk[score] descending by region. Line month_label vs Timely and Prior year filtered to timely. Variance clustered bars volume_effect and unit_effect by region.|
+|Repairs|Month lines Demand and Completed, stacked queue vs aged using separate lines, Cost and First fix cards. Contractors table jobs, timely_pct, repeat_pct. Priorities matrix category, priority, mean_days. Label contractor evidence as full history.|
+|Customer|Month lines Satisfaction and Cases. Regional matrix Satisfaction and Escalation. Pareto combo category, cases, cumulative_pct sorted descending cases. Cohorts table category, timely, responses, dissatisfied and satisfied_pct.|
+|Efficiency|Monthly columns Maintenance and Budget. Cards Cost, Maintenance per home, Utilisation, Capacity gap. Scenarios matrix region, scenario, backlog, operating_cost.|
+|Safety and risk|Filter matrix to Safety. Safety table category and overdue. Risk stacked bars by component with override in table. Filter Streak ≥3.|
+|Governance|Actions table owner, deadline, status, KPI, baseline, observed and measured_outcome. Cards Late actions, Action completion, Verified. Sort deadlines ascending.|
+|Assurance|Assurance table pass_pct, as_of, reconciliation, publication. Quality table source, missing_pct, invalid, duplicates. Exceptions by severity and region. Flag repairs and linked complaints/surveys as qualified.|
+ 
+Check December totals against Board.pdf. Clear region selection to recompute weighted ratios. Risk score uses the separately calculated organisation score. Fixed evidence and scenarios describe the full window or last snapshot only. Blank results on earlier dates for snapshot tables are expected.

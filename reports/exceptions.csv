@@ -1,0 +1,11 @@
+exception_id,source_table,affected_record,source_row,region_id,validation_rule,severity,detection_date,suggested_resolution,resolution_status
+1,dim_property,0,0,,District lookup,Medium,2026-12-26,Reconcile with source owner: District lookup,Corrected
+2,fact_repairs,8,270000,East,Duplicate key,High,2026-12-26,Reconcile with source owner: Duplicate key,Rejected
+3,fact_repairs,5,5,East,Missing mandatory value,High,2026-12-26,Reconcile with source owner: Missing mandatory value,Rejected
+4,fact_repairs,1,1,Unknown,Orphan home,High,2026-12-26,Reconcile with source owner: Orphan home,Rejected
+5,fact_repairs,2,2,East,Negative cost or hours,High,2026-12-26,Reconcile with source owner: Negative cost or hours,Rejected
+6,fact_repairs,6,6,West,Cost review,Medium,2026-12-26,Reconcile with source owner: Cost review,Review
+7,fact_repairs,0,0,South,Category normalised,Low,2026-12-26,Reconcile with source owner: Category normalised,Corrected
+8,fact_repairs,3,3,North,Impossible date,High,2026-12-26,Reconcile with source owner: Impossible date,Rejected
+9,fact_repairs,4,4,South,Status conflict,High,2026-12-26,Reconcile with source owner: Status conflict,Rejected
+10,fact_complaints,0,20000,West,Duplicate key,High,2026-12-26,Reconcile with source owner: Duplicate key,Rejected

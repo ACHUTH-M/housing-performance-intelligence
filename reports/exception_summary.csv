@@ -1,0 +1,8 @@
+region_id,severity,resolution_status,findings
+East,High,Rejected,3
+North,High,Rejected,1
+South,High,Rejected,1
+South,Low,Corrected,1
+Unknown,High,Rejected,1
+West,High,Rejected,1
+West,Medium,Review,1

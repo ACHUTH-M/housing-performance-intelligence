@@ -1,0 +1,6 @@
+region_id,actions,overdue,verified,completed,on_time,quality_findings
+East,19,10,0,0,0,3
+North,22,10,0,0,0,1
+South,18,6,1,1,1,2
+West,19,10,0,0,0,2
+All,78,36,1,1,1,10

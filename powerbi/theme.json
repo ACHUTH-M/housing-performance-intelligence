@@ -1,0 +1,25 @@
+{
+  "name": "HousingPulse",
+  "dataColors": [
+    "#06756F",
+    "#173957",
+    "#6989A0",
+    "#467B88",
+    "#594B83"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#102B46",
+  "tableAccent": "#06756F",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 16,
+      "color": "#102B46"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#102B46"
+    }
+  }
+}

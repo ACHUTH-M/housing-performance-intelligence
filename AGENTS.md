@@ -1,0 +1,1 @@
+Keep operational data synthetic. Preserve raw lineage, distinguish internal targets from TSMs, regenerate figures before publishing and require owner approval for any push. Run pytest and ruff before release.

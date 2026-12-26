@@ -1,0 +1,2 @@
+action_id,identified_date,associated_kpi,region_id,issue_description,recommended_action,accountable_owner,priority,deadline,status,completion_date,expected_benefit,measured_outcome,evidence_reference,baseline,intervention_date,target_performance,observed
+78,2024-09-30,timely,South,Investigate delays before winter,Pilot revised dispatch rota,Repairs lead,High,2024-10-31,Verified and closed,2024-10-21,Improve by 2 pp,"Change +4.54 pp, six months each side",South/timely/2024-10,93.24872013651877,2024-10-01,95.24872013651877,97.79245756334142

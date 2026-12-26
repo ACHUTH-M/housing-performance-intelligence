@@ -1,0 +1,56 @@
+// Select one KPI and one reporting month. Aggregate counts before division.
+Actual =
+VAR Factor = SELECTEDVALUE(Dictionary[multiplier])
+RETURN IF(HASONEVALUE(Months[reporting_month]),DIVIDE(SUM(Score[numerator])*Factor,IF(SELECTEDVALUE(Dictionary[denominator])="snapshot",1,SUM(Score[denominator]))))
+
+Target =
+IF(HASONEVALUE(Dictionary[metric]),MAX(Score[target_value])*IF(SELECTEDVALUE(Dictionary[denominator])="snapshot" && MAX(Score[target_value])<>0,DISTINCTCOUNT(Score[region_id]),1))
+
+Gap = IF(NOT ISBLANK([Actual]),[Actual]-[Target])
+
+Previous =
+VAR D = SELECTEDVALUE(Months[reporting_month])
+RETURN IF(NOT ISBLANK(D),CALCULATE([Actual],REMOVEFILTERS(Months),Months[reporting_month]=EDATE(D,-1)))
+
+Prior year =
+VAR D = SELECTEDVALUE(Months[reporting_month])
+RETURN IF(NOT ISBLANK(D),CALCULATE([Actual],REMOVEFILTERS(Months),Months[reporting_month]=EDATE(D,-12)))
+
+Movement = IF(NOT ISBLANK([Previous]) && NOT ISBLANK([Actual]),[Actual]-[Previous])
+
+// Regional persistence cannot be averaged across regions.
+Streak = IF(HASONEVALUE(Regions[region_id]),SELECTEDVALUE(Score[streak]))
+
+Status =
+VAR Direction = IF(SELECTEDVALUE(Score[performance_direction])="Higher",1,-1)
+VAR Scale = IF(SELECTEDVALUE(Dictionary[denominator])="snapshot" && [Target]<>0,DISTINCTCOUNT(Score[region_id]),1)
+RETURN SWITCH(TRUE(),ISBLANK([Actual]),"Missing",Direction*[Gap]>=0,"Green",Direction*([Actual]-MAX(Score[critical_threshold])*Scale)<=0,"Red","Amber")
+
+Status colour = SWITCH([Status],"Red","#F8CCCC","Amber","#FFE4A8","Green","#BDE7D6","#EDF2F5")
+
+Page title = "HousingPulse   /   " & SELECTEDVALUE(Regions[region_id],"Organisation") & "   /   " & SELECTEDVALUE(Months[month_label],"Selected period")
+
+// Latest snapshot risk. Multiple selections are intentionally unsupported.
+Risk score = IF(HASONEVALUE(Regions[region_id]),SELECTEDVALUE(Risk[score]),IF(NOT ISFILTERED(Regions),SELECTEDVALUE(OrganisationRisk[score])))
+
+Late actions = COALESCE(CALCULATE(COUNTROWS(Actions),Actions[status]="Overdue"),0)
+Action completion = DIVIDE(COUNT(Actions[completion_date]),COUNTROWS(Actions))*100
+Verified = COALESCE(CALCULATE(COUNTROWS(Actions),Actions[status]="Verified and closed"),0)
+Capacity gap = SUM(Monthly[required_engineer_hours])-SUM(Monthly[capacity])
+Homes = SUM(Monthly[homes])
+Demand = SUM(Monthly[demand])
+Completed = SUM(Monthly[completed_jobs])
+Cases = SUM(Monthly[cases])
+Maintenance = SUM(Monthly[actual_maintenance_cost])
+Budget = SUM(Monthly[maintenance_budget])
+Timely = CALCULATE([Actual],Dictionary[metric]="timely")
+Satisfaction = CALCULATE([Actual],Dictionary[metric]="satisfaction")
+Queue = CALCULATE([Actual],Dictionary[metric]="backlog")
+Outstanding checks = CALCULATE([Actual],Dictionary[metric]="overdue")
+Overspend = CALCULATE([Actual],Dictionary[metric]="overspend")
+Cost = CALCULATE([Actual],Dictionary[metric]="cost")
+First fix = CALCULATE([Actual],Dictionary[metric]="first_fix")
+Escalation = CALCULATE([Actual],Dictionary[metric]="escalation")
+Maintenance per home = CALCULATE([Actual],Dictionary[metric]="maintenance_cost")
+Utilisation = CALCULATE([Actual],Dictionary[metric]="utilisation")
+

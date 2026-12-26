@@ -1,0 +1,5 @@
+metric,selected,estimate,lower,upper,reporting_month
+demand,Seasonal,9163.0,8789.35,9318.1,2026-01-01
+cases,Seasonal,652.0,602.55,681.85,2026-01-01
+backlog,Seasonal,2545.0,2402.0,2812.35,2026-01-01
+actual_maintenance_cost,Seasonal,2807724.2400000007,2784284.8420000006,2946958.7280000015,2026-01-01

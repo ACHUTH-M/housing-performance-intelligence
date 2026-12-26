@@ -1,0 +1,7 @@
+satisfaction: 15
+backlog_rate: 20
+overdue: 20
+overspend: 10
+escalation: 10
+persistent: 15
+urgent: 10
