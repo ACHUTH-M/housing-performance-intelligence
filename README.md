@@ -2,7 +2,13 @@
 
 **Turning social housing performance data into accountable decisions and measurable service improvements.**
 
-![HousingPulse executive dashboard generated from the full simulation](assets/overview.png)
+HousingPulse helps a fictional housing association decide where to allocate repair capacity, which safety issues to escalate and who should follow up. It connects 37 monthly indicators to a costed scenario model and an improvement register.
+
+[Excel pack](excel/HousingPulse_Management_Reporting.xlsx) · [Board report](reports/Board.pdf) · [Power BI guide](powerbi/build_guide.md) · [Methods](docs/methodology.md) · [Sources](docs/source_register.md) · [Citation](#citation)
+
+![Five-panel walkthrough of the simulated estate, regional risk rankings, North capacity options and January repair forecast](assets/walkthrough.gif)
+
+[Static overview](assets/overview.png) · [Text version](reports/brief.md) · [Rebuild the animation](src/demo.py) with `python -m src.demo` using the published snapshot.
 
 Independent portfolio project by **Achuth Mohan · ACHUTH-M**. Inspired by Abri Group’s [Regional Performance Analyst vacancy](https://www.linkedin.com/jobs/view/4504201702/). All operational data, targets and outcomes are fictional. No affiliation with Abri.
 
@@ -11,6 +17,7 @@ Independent portfolio project by **Achuth Mohan · ACHUTH-M**. Inspired by Abri 
 Four regional teams report repairs, complaints, inspections and costs on different schedules. A single average can hide a local service failure. HousingPulse connects common definitions to an exception register, named owners, deadlines and a costed response.
 
 - **Safety first.** 115 outstanding inspections require direct review. The risk index cannot cancel that escalation.
+- **Challenge the ranking.** North scores 55.4 out of 100 under the default weights. Equal weighting puts West first at 57.5. Check both regions before allocating resources. [Risk breakdown](reports/risk.csv)
 - **Investigate North.** Only 73.96% of completed repairs met internal deadlines versus 98.47% in South. North holds 1,074 open jobs across 16,243 homes. Request a roster review before committing funds.
 - **Check the financial trade-off.** A simulated 10% hours increase in North reduces the modelled closing queue from 955 to 795 at an additional £23,395. The model assumes December demand repeats. January demand may differ.
 - **Test the service hypothesis.** Across 36 months, satisfaction was 68.4% after late repairs and 80.9% after timely repairs. Review contact records and job mix before attributing the gap to delays.
@@ -70,3 +77,20 @@ erDiagram
 **Limits** · Synthetic relationships, fixed stock and calendar-day service rules. [Sources](docs/source_register.md) include RSH, Housing Ombudsman and English Housing Survey. Next stage would add live source contracts, independent outcome verification and a tested Desktop report.
 
 [Business requirements](docs/business_requirements.md) · [Data dictionary](docs/data_dictionary.md) · [KPI dictionary](reports/dictionary.csv) · [Progress](PROGRESS.md) · [MIT licence](LICENSE)
+
+## Acknowledgements
+
+The Regulator of Social Housing, Housing Ombudsman and English Housing Survey provide the reporting context. Southern Housing’s annual report informed the financial presentation. The [source register](docs/source_register.md) explains where the simulation differs from published methods. The [MinerU project](https://github.com/opendatalab/MinerU) inspired the README layout and animated walkthrough.
+
+## Citation
+
+Use [CITATION.cff](CITATION.cff) or cite this software as follows.
+
+```bibtex
+@software{mohan_housingpulse_2026,
+  author = {Mohan, Achuth},
+  title = {HousingPulse: Regional Performance Intelligence and Governance},
+  year = {2026},
+  url = {https://github.com/ACHUTH-M/housing-performance-intelligence}
+}
+```
